@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Results — Infinx HR Analyzer{% endblock %}
+{% block nav_jobs %}{% endblock %}
+
+{% block content %}
+<div class="container results-container" id="resultsContainer">
+
+  <!-- Loading state -->
+  <div id="resultsLoading" class="loading-state">
+    <div class="progress-spinner large"></div>
+    <p>Loading results…</p>
+  </div>
+
+  <!-- Results content (populated by JS) -->
+  <div id="resultsContent" style="display:none;">
+
+    <!-- Header -->
+    <div class="results-header">
+      <div class="results-header-left">
+        <a href="/" class="back-link">← New Analysis</a>
+        <h1 class="results-title" id="jobTitleDisplay"></h1>
+        <p class="results-meta" id="resultsMeta"></p>
+      </div>
+      <div class="results-header-right">
+        <button onclick="exportCSV()" class="btn btn-outline">⬇ Export CSV</button>
+        <a href="/jobs" class="btn btn-outline">📋 All Jobs</a>
+      </div>
+    </div>
+
+    <!-- Summary Stats -->
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <!-- Filters -->
+    <div class="filters-bar glass-card">
+      <div class="filter-group">
+        <label class="filter-label">Filter by Category:</label>
+        <div class="filter-btns">
+          <button class="filter-btn active" data-filter="all" onclick="filterResults(this, 'all')">All</button>
+          <button class="filter-btn strong" data-filter="Strong Candidate" onclick="filterResults(this, 'Strong Candidate')">Strong</button>
+          <button class="filter-btn medium" data-filter="Medium Candidate" onclick="filterResults(this, 'Medium Candidate')">Medium</button>
+          <button class="filter-btn weak" data-filter="Weak Candidate" onclick="filterResults(this, 'Weak Candidate')">Weak</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <label class="filter-label">Sort by:</label>
+        <select class="sort-select" onchange="sortResults(this.value)">
+          <option value="score">Score (High to Low)</option>
+          <option value="name">Name (A-Z)</option>
+          <option value="experience">Experience</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Candidates Table -->
+    <div class="candidates-table-wrap glass-card">
+      <table class="candidates-table" id="candidatesTable">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Candidate</th>
+            <th>Score</th>
+            <th>Category</th>
+            <th>Skills Matched</th>
+            <th>Top Missing Skill</th>
+            <th>Experience</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="candidatesBody"></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- Error state -->
+  <div id="resultsError" class="error-state" style="display:none;">
+    <div class="error-icon">⚠️</div>
+    <h2>Could not load results</h2>
+    <p id="resultsErrorMsg"></p>
+    <a href="/" class="btn btn-primary">Try Again</a>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const JOB_ID = {{ job_id }};
+  loadResults(JOB_ID);
+</script>
+{% endblock %}

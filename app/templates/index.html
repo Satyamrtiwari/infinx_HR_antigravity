@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}Infinx HR Analyzer — Smart Candidate Ranking{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✨ AI-Powered Hiring Intelligence</div>
+    <h1 class="hero-title">Find Your <span class="gradient-text">Perfect Candidates</span> with AI</h1>
+    <p class="hero-subtitle">
+      Upload a Job Description and multiple resumes. Our AI ranks every candidate
+      by match score (0–100) using semantic understanding + skill analysis.
+    </p>
+  </div>
+</section>
+
+<!-- Upload Section -->
+<section class="upload-section">
+  <div class="container">
+    <form id="analyzeForm" enctype="multipart/form-data">
+
+      <div class="upload-grid">
+
+        <!-- JD Upload Card -->
+        <div class="upload-card glass-card">
+          <div class="upload-card-header">
+            <span class="upload-card-icon">📄</span>
+            <h2 class="upload-card-title">Job Description</h2>
+            <p class="upload-card-subtitle">Upload PDF/DOCX or paste text</p>
+          </div>
+
+          <!-- Toggle: File vs Paste -->
+          <div class="toggle-group" id="jdToggleGroup">
+            <button type="button" class="toggle-btn active" id="jdFileBtn" onclick="switchJdMode('file')">Upload File</button>
+            <button type="button" class="toggle-btn" id="jdTextBtn" onclick="switchJdMode('text')">Paste Text</button>
+          </div>
+
+          <!-- File Upload Zone -->
+          <div id="jdFileZone">
+            <div class="drop-zone" id="jdDropZone" onclick="document.getElementById('jdFile').click()">
+              <div class="drop-zone-icon">📁</div>
+              <div class="drop-zone-text">Drop JD here or <span class="link-text">browse</span></div>
+              <div class="drop-zone-hint">PDF or DOCX, max 10 MB</div>
+              <div class="drop-zone-selected" id="jdFileName"></div>
+            </div>
+            <input type="file" id="jdFile" name="jd" accept=".pdf,.docx" hidden />
+          </div>
+
+          <!-- Text Paste Zone -->
+          <div id="jdTextZone" style="display:none;">
+            <textarea
+              id="jdTextArea"
+              class="text-paste-area"
+              placeholder="Paste the full job description here…"
+              rows="10"
+            ></textarea>
+            <input type="file" id="jdFileFromText" name="jd" hidden />
+          </div>
+        </div>
+
+        <!-- Resume Upload Card -->
+        <div class="upload-card glass-card">
+          <div class="upload-card-header">
+            <span class="upload-card-icon">👥</span>
+            <h2 class="upload-card-title">Candidate Resumes</h2>
+            <p class="upload-card-subtitle">Upload multiple resumes at once</p>
+          </div>
+
+          <div class="drop-zone multi" id="resumeDropZone" onclick="document.getElementById('resumeFiles').click()">
+            <div class="drop-zone-icon">📂</div>
+            <div class="drop-zone-text">Drop resumes here or <span class="link-text">browse</span></div>
+            <div class="drop-zone-hint">PDF or DOCX · Multiple files allowed</div>
+            <div class="file-count-badge" id="resumeCount" style="display:none;"></div>
+          </div>
+          <input type="file" id="resumeFiles" name="resumes" accept=".pdf,.docx" multiple hidden />
+
+          <!-- File List -->
+          <ul class="file-list" id="resumeFileList"></ul>
+        </div>
+
+      </div>
+
+      <!-- Analyze Button -->
+      <div class="analyze-btn-wrap">
+        <button type="submit" class="btn btn-primary btn-large" id="analyzeBtn">
+          <span class="btn-icon">🚀</span>
+          <span>Analyze Candidates</span>
+        </button>
+        <p class="analyze-hint">Processing time: ~15–60 seconds depending on number of resumes</p>
+      </div>
+
+    </form>
+
+    <!-- Progress Overlay -->
+    <div class="progress-overlay" id="progressOverlay" style="display:none;">
+      <div class="progress-card glass-card">
+        <div class="progress-spinner"></div>
+        <h3 class="progress-title" id="progressTitle">Initializing…</h3>
+        <p class="progress-sub" id="progressSub">Please wait while AI processes your documents</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar" style="width:0%"></div>
+        </div>
+        <div class="progress-stages">
+          <div class="progress-stage" id="stage1">📄 Extracting text</div>
+          <div class="progress-stage" id="stage2">🧠 Parsing JD</div>
+          <div class="progress-stage" id="stage3">🔍 Scoring candidates</div>
+          <div class="progress-stage" id="stage4">🏆 Ranking results</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div class="toast error-toast" id="errorToast" style="display:none;">
+      <span class="toast-icon">❌</span>
+      <span id="errorMessage"></span>
+      <button onclick="document.getElementById('errorToast').style.display='none'" class="toast-close">×</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+  <div class="container">
+    <h2 class="section-title">How It Works</h2>
+    <div class="steps-grid">
+      <div class="step-card glass-card">
+        <div class="step-number">01</div>
+        <div class="step-icon">📋</div>
+        <h3>Upload JD & Resumes</h3>
+        <p>Upload your job description and as many candidate resumes as you need. PDF and DOCX supported.</p>
+      </div>
+      <div class="step-card glass-card">
+        <div class="step-number">02</div>
+        <div class="step-icon">🤖</div>
+        <h3>AI Analyzes Everything</h3>
+        <p>Our hybrid AI engine computes semantic similarity and skill match for every candidate against the JD.</p>
+      </div>
+      <div class="step-card glass-card">
+        <div class="step-number">03</div>
+        <div class="step-icon">🏆</div>
+        <h3>Get Ranked Results</h3>
+        <p>Candidates are ranked 0–100 with skill breakdown, gap analysis, and plain-English reasoning per candidate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  setupIndexPage();
+</script>
+{% endblock %}

@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Candidate Detail — Infinx HR Analyzer{% endblock %}
+
+{% block content %}
+<div class="container detail-container" id="detailContainer">
+
+  <!-- Loading -->
+  <div id="detailLoading" class="loading-state">
+    <div class="progress-spinner large"></div>
+    <p>Loading candidate profile…</p>
+  </div>
+
+  <!-- Detail Content -->
+  <div id="detailContent" style="display:none;">
+
+    <!-- Back -->
+    <div class="back-bar">
+      <a href="javascript:history.back()" class="back-link">← Back to Results</a>
+    </div>
+
+    <!-- Candidate Header -->
+    <div class="candidate-header glass-card">
+      <div class="candidate-header-left">
+        <div class="candidate-avatar" id="candidateAvatar"></div>
+        <div class="candidate-info">
+          <h1 class="candidate-name" id="candidateName"></h1>
+          <p class="candidate-role" id="candidateRole"></p>
+          <div class="candidate-meta-row">
+            <span class="meta-item" id="candidateEmail"></span>
+            <span class="meta-item" id="candidatePhone"></span>
+            <span class="meta-item" id="candidateExp"></span>
+            <span class="meta-item" id="candidateEdu"></span>
+          </div>
+        </div>
+      </div>
+      <div class="candidate-header-right">
+        <div class="score-circle-wrap">
+          <svg class="score-circle-svg" viewBox="0 0 120 120" id="scoreSvg">
+            <circle class="score-track" cx="60" cy="60" r="52" />
+            <circle class="score-fill" cx="60" cy="60" r="52" id="scoreFill" />
+          </svg>
+          <div class="score-circle-text">
+            <span class="score-value" id="scoreValue">—</span>
+            <span class="score-label">/ 100</span>
+          </div>
+        </div>
+        <div class="category-badge-large" id="categoryBadge"></div>
+        <div class="rank-label" id="rankLabel"></div>
+      </div>
+    </div>
+
+    <!-- Score Breakdown -->
+    <div class="detail-grid">
+
+      <div class="detail-card glass-card">
+        <h2 class="detail-card-title">📊 Score Breakdown</h2>
+        <div class="score-breakdown-row">
+          <span class="breakdown-label">Semantic Match</span>
+          <div class="breakdown-bar-wrap">
+            <div class="breakdown-bar" id="semanticBar"></div>
+          </div>
+          <span class="breakdown-value" id="semanticValue"></span>
+        </div>
+        <div class="score-breakdown-row">
+          <span class="breakdown-label">Keyword Match</span>
+          <div class="breakdown-bar-wrap">
+            <div class="breakdown-bar keyword" id="keywordBar"></div>
+          </div>
+          <span class="breakdown-value" id="keywordValue"></span>
+        </div>
+        <div class="score-breakdown-row final">
+          <span class="breakdown-label">Final Score</span>
+          <div class="breakdown-bar-wrap">
+            <div class="breakdown-bar final" id="finalBar"></div>
+          </div>
+          <span class="breakdown-value" id="finalValue"></span>
+        </div>
+        <p class="breakdown-formula">Formula: 60% Semantic + 40% Keyword Match</p>
+      </div>
+
+      <!-- LLM Reasoning -->
+      <div class="detail-card glass-card">
+        <h2 class="detail-card-title">🤖 AI Assessment</h2>
+        <div class="reasoning-block" id="reasoningBlock"></div>
+      </div>
+
+    </div>
+
+    <!-- Skills Analysis -->
+    <div class="skills-section glass-card">
+      <h2 class="detail-card-title">🎯 Skills Analysis</h2>
+      <div class="skills-columns">
+        <div class="skills-col">
+          <h3 class="skills-col-title matched-title">✅ Skills Matched</h3>
+          <div class="skill-tags" id="matchedSkills"></div>
+        </div>
+        <div class="skills-col">
+          <h3 class="skills-col-title missing-title">❌ Skills Missing</h3>
+          <div class="skill-tags" id="missingSkills"></div>
+        </div>
+        <div class="skills-col">
+          <h3 class="skills-col-title all-title">📋 All Candidate Skills</h3>
+          <div class="skill-tags" id="allSkills"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Error state -->
+  <div id="detailError" class="error-state" style="display:none;">
+    <div class="error-icon">⚠️</div>
+    <h2>Candidate not found</h2>
+    <p id="detailErrorMsg"></p>
+    <a href="/jobs" class="btn btn-primary">View All Jobs</a>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const CANDIDATE_ID = {{ candidate_id }};
+  loadCandidateDetail(CANDIDATE_ID);
+</script>
+{% endblock %}

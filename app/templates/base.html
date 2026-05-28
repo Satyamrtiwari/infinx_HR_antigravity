@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Infinx HR Analyzer — AI-powered resume screening and candidate ranking" />
+  <title>{% block title %}Infinx HR Analyzer{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Infinx <span class="logo-accent">HR</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link {% block nav_home %}{% endblock %}">New Analysis</a>
+        <a href="/jobs" class="nav-link {% block nav_jobs %}{% endblock %}">Past Jobs</a>
+        <a href="/api/docs" class="nav-link" target="_blank">API Docs</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main-content">
+    {% if page_error %}
+      <div class="error-page">
+        <div class="error-icon">⚠️</div>
+        <h1>{{ page_error }}</h1>
+        <a href="/" class="btn btn-primary">Go Home</a>
+      </div>
+    {% else %}
+      {% block content %}{% endblock %}
+    {% endif %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>© 2025 Infinx Healthcare. All rights reserved.</span>
+      <span class="footer-sep">·</span>
+      <span>Powered by AI</span>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

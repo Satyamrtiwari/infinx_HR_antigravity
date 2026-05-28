@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Past Jobs — Infinx HR Analyzer{% endblock %}
+{% block nav_jobs %}active{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <div class="page-header">
+    <h1 class="page-title">📋 Past Analyses</h1>
+    <p class="page-subtitle">All previously run candidate analysis jobs</p>
+    <a href="/" class="btn btn-primary">+ New Analysis</a>
+  </div>
+
+  <!-- Loading -->
+  <div id="jobsLoading" class="loading-state">
+    <div class="progress-spinner large"></div>
+    <p>Loading jobs…</p>
+  </div>
+
+  <!-- Jobs Table -->
+  <div id="jobsContent" class="glass-card" style="display:none;">
+    <table class="candidates-table" id="jobsTable">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Job Title</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Candidates</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="jobsBody"></tbody>
+    </table>
+  </div>
+
+  <!-- Empty state -->
+  <div id="jobsEmpty" class="empty-state glass-card" style="display:none;">
+    <div class="empty-icon">📭</div>
+    <h2>No analyses yet</h2>
+    <p>Upload a JD and some resumes to get started.</p>
+    <a href="/" class="btn btn-primary">Start First Analysis</a>
+  </div>
+
+  <!-- Error state -->
+  <div id="jobsError" class="error-state" style="display:none;">
+    <div class="error-icon">⚠️</div>
+    <h2>Could not load jobs</h2>
+    <p id="jobsErrorMsg"></p>
+  </div>
+
+</div>
+
+<!-- Confirm Delete Modal -->
+<div class="modal-overlay" id="deleteModal" style="display:none;">
+  <div class="modal glass-card">
+    <h3>Delete Analysis Job?</h3>
+    <p>This will permanently delete this job and all its candidate data. This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeDeleteModal()">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  loadJobs();
+</script>
+{% endblock %}
